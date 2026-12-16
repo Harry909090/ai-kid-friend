@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
-  <title>Lily - My AI Best Friend</title>
+  <title>My AI Best Friend</title>
   <style>
     * {
       box-sizing: border-box;
@@ -384,6 +384,13 @@
   </div>
 
   <script>
+    /* ================= GEMINI MODELS (PRIMARY + FALLBACKS) ================= */
+    const GEMINI_MODELS = [
+      "gemini-3.5-flash-lite",
+      "gemini-3-flash-preview",
+      "gemini-2.5-flash-lite"
+    ];
+
     /* ================= LANGUAGE PROFILES ================= */
     const LANG_CONFIG = {
       en: {
@@ -504,12 +511,10 @@
       if (langScore < 0) return -500;
 
       let quality = langScore;
-      // Strongly prefer Google's cloud/network neural voices (v.localService === false)
       if (v.localService === false) quality += 80;
       if (name.includes("network") || name.includes("natural") || name.includes("neural")) quality += 50;
       if (name.includes("google")) quality += 35;
 
-      // Prefer known natural female voice IDs on Android Chrome
       if (
         name.includes("female") ||
         name.includes("hia") ||
@@ -524,7 +529,6 @@
         quality += 30;
       }
 
-      // Penalize robotic offline engines
       if (name.includes("espeak") || name.includes("pico") || name.includes("male")) {
         quality -= 70;
       }
@@ -611,7 +615,6 @@
       const status = document.getElementById("statusLine");
       const voice = getBestVoice();
 
-      // Split on English periods/!/? as well as Hindi/Punjabi Danda (।)
       const chunks = text.match(/[^.!?।]+[.!?।]*/g) || [text];
       let idx = 0;
 
@@ -633,7 +636,6 @@
           utter.lang = cfg.recLang;
         }
 
-        // Pitch 1.0 preserves genuine studio human voice without metallic distortion
         utter.pitch = 1.0;
         utter.rate = speechSpeed;
         utter.volume = 1.0;
@@ -854,6 +856,29 @@
       );
     }
 
+    async function callGeminiWithFallback(payload) {
+      let lastError = null;
+      for (const modelName of GEMINI_MODELS) {
+        const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${encodeURIComponent(apiKey)}`;
+        const response = await fetch(endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        const data = await response.json();
+        if (!data.error) {
+          return data;
+        }
+        lastError = new Error(data.error.message || "API error");
+        // If the error is NOT about model availability (e.g., invalid API key), stop immediately
+        const msg = (data.error.message || "").toLowerCase();
+        if (!msg.includes("model") && !msg.includes("not found") && !msg.includes("no longer available")) {
+          throw lastError;
+        }
+      }
+      throw lastError;
+    }
+
     async function sendPrompt(userText) {
       if (!apiKey) {
         document.getElementById("parentDrawer").classList.add("open");
@@ -881,34 +906,25 @@
         conversationHistory = conversationHistory.slice(-12);
       }
 
-      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
+      const payload = {
+        systemInstruction: {
+          parts: [{ text: buildSystemPrompt() }]
+        },
+        contents: conversationHistory,
+        generationConfig: {
+          temperature: 0.85,
+          maxOutputTokens: 180
+        },
+        safetySettings: [
+          { category: "HARM_CATEGORY_HARASSMENT", threshold: "BLOCK_LOW_AND_ABOVE" },
+          { category: "HARM_CATEGORY_HATE_SPEECH", threshold: "BLOCK_LOW_AND_ABOVE" },
+          { category: "HARM_CATEGORY_SEXUALLY_EXPLICIT", threshold: "BLOCK_LOW_AND_ABOVE" },
+          { category: "HARM_CATEGORY_DANGEROUS_CONTENT", threshold: "BLOCK_LOW_AND_ABOVE" }
+        ]
+      };
 
       try {
-        const response = await fetch(endpoint, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            systemInstruction: {
-              parts: [{ text: buildSystemPrompt() }]
-            },
-            contents: conversationHistory,
-            generationConfig: {
-              temperature: 0.85,
-              maxOutputTokens: 180
-            },
-            safetySettings: [
-              { category: "HARM_CATEGORY_HARASSMENT", threshold: "BLOCK_LOW_AND_ABOVE" },
-              { category: "HARM_CATEGORY_HATE_SPEECH", threshold: "BLOCK_LOW_AND_ABOVE" },
-              { category: "HARM_CATEGORY_SEXUALLY_EXPLICIT", threshold: "BLOCK_LOW_AND_ABOVE" },
-              { category: "HARM_CATEGORY_DANGEROUS_CONTENT", threshold: "BLOCK_LOW_AND_ABOVE" }
-            ]
-          })
-        });
-
-        const data = await response.json();
-        if (data.error) {
-          throw new Error(data.error.message || "API error");
-        }
+        const data = await callGeminiWithFallback(payload);
 
         const reply =
           data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim() ||
