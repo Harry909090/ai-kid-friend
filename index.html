@@ -10,7 +10,7 @@
       user-select: none;
       -webkit-user-select: none;
       -webkit-tap-highlight-color: transparent;
-      font-family: "Comic Sans MS", "Chalkboard SE", "Nunito", system-ui, sans-serif;
+      font-family: "Comic Sans MS", "Chalkboard SE", "Noto Sans Devanagari", "Noto Sans Gurmukhi", system-ui, sans-serif;
     }
     html, body {
       margin: 0;
@@ -35,7 +35,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       margin-bottom: 10px;
     }
     .pill-btn {
@@ -43,7 +43,7 @@
       border: 3px solid #f472b6;
       color: #be185d;
       border-radius: 999px;
-      padding: 7px 13px;
+      padding: 7px 12px;
       font-size: 13px;
       font-weight: 900;
       box-shadow: 0 4px 0 #f472b6;
@@ -58,6 +58,31 @@
       border-color: #15803d;
       color: #fff;
       box-shadow: 0 4px 0 #15803d;
+    }
+
+    /* Language Switcher Bar */
+    .lang-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .lang-btn {
+      background: rgba(255, 255, 255, 0.9);
+      border: 3px solid #818cf8;
+      color: #3730a3;
+      border-radius: 16px;
+      padding: 8px 6px;
+      font-size: 14px;
+      font-weight: 900;
+      box-shadow: 0 4px 0 #818cf8;
+      cursor: pointer;
+    }
+    .lang-btn.selected {
+      background: linear-gradient(180deg, #6366f1, #4f46e5);
+      color: #fff;
+      border-color: #312e81;
+      box-shadow: 0 4px 0 #312e81;
     }
 
     /* Parent Settings Drawer */
@@ -95,7 +120,24 @@
     .drawer-row {
       display: flex;
       gap: 8px;
-      margin-top: 10px;
+      margin-top: 8px;
+      align-items: center;
+    }
+    .speed-chip {
+      flex: 1;
+      padding: 7px 8px;
+      border-radius: 12px;
+      border: 2px solid #d8b4fe;
+      background: #fff;
+      color: #581c87;
+      font-size: 12px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .speed-chip.active {
+      background: #9333ea;
+      color: #fff;
+      border-color: #6b21a8;
     }
     .save-btn {
       flex: 1;
@@ -113,24 +155,22 @@
     .friend-stage {
       background: rgba(255, 255, 255, 0.94);
       border: 4px solid #fff;
-      border-radius: 30px;
-      padding: 16px 14px;
+      border-radius: 28px;
+      padding: 14px;
       text-align: center;
       box-shadow: 0 10px 25px rgba(190, 24, 93, 0.15);
-      margin-bottom: 12px;
-      position: relative;
+      margin-bottom: 10px;
     }
     .avatar-ring {
-      width: 112px;
-      height: 112px;
-      margin: 0 auto 8px;
+      width: 98px;
+      height: 98px;
+      margin: 0 auto 6px;
       border-radius: 50%;
       background: linear-gradient(135deg, #fde047, #f472b6, #60a5fa);
       padding: 5px;
       display: flex;
       align-items: center;
       justify-content: center;
-      position: relative;
     }
     .avatar-ring.listening {
       animation: pulseRing 1.1s infinite;
@@ -154,10 +194,10 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 64px;
+      font-size: 56px;
     }
     .friend-name {
-      font-size: 22px;
+      font-size: 20px;
       font-weight: 900;
       color: #831843;
     }
@@ -171,26 +211,25 @@
     /* Chat Bubbles */
     .chat-box {
       flex: 1;
-      background: rgba(255, 255, 255, 0.78);
+      background: rgba(255, 255, 255, 0.82);
       border: 3px solid #fff;
       border-radius: 24px;
       padding: 12px;
       overflow-y: auto;
-      max-height: 36dvh;
-      min-height: 150px;
+      max-height: 34dvh;
+      min-height: 140px;
       display: flex;
       flex-direction: column;
       gap: 10px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
     .msg {
-      max-width: 86%;
+      max-width: 88%;
       padding: 10px 14px;
       border-radius: 20px;
       font-size: 16px;
       font-weight: 800;
-      line-height: 1.35;
-      position: relative;
+      line-height: 1.4;
     }
     .msg.lily {
       align-self: flex-start;
@@ -222,14 +261,14 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 8px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
     .starter-btn {
       background: rgba(255,255,255,0.92);
       border: 3px solid #c084fc;
       border-radius: 18px;
-      padding: 9px 8px;
-      font-size: 14px;
+      padding: 8px 6px;
+      font-size: 13px;
       font-weight: 900;
       color: #581c87;
       box-shadow: 0 4px 0 #c084fc;
@@ -243,19 +282,19 @@
     /* Giant Talk Button */
     .talk-btn {
       width: 100%;
-      padding: 18px 14px;
+      padding: 16px 14px;
       border-radius: 999px;
       border: 4px solid #fff;
       background: linear-gradient(180deg, #ec4899, #db2777);
       color: #fff;
-      font-size: 22px;
+      font-size: 20px;
       font-weight: 900;
       box-shadow: 0 8px 0 #9d174d;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
+      gap: 8px;
     }
     .talk-btn:active {
       transform: translateY(4px);
@@ -275,9 +314,16 @@
   <div class="app">
     <!-- Top Controls -->
     <div class="top-bar">
-      <button class="pill-btn" onclick="toggleDrawer()">⚙️ Parent Setup</button>
+      <button class="pill-btn" onclick="toggleDrawer()">⚙️ Setup</button>
       <button id="autoChatBtn" class="pill-btn" onclick="toggleAutoChat()">🔄 Auto-Chat: OFF</button>
       <button class="pill-btn" onclick="resetChat()">🗑️ New Chat</button>
+    </div>
+
+    <!-- 3-Language Switcher -->
+    <div class="lang-bar">
+      <button id="lang-en" class="lang-btn selected" onclick="switchLanguage('en')">🇬🇧 English</button>
+      <button id="lang-hi" class="lang-btn" onclick="switchLanguage('hi')">🇮🇳 हिंदी</button>
+      <button id="lang-pa" class="lang-btn" onclick="switchLanguage('pa')">🪯 ਪੰਜਾਬੀ</button>
     </div>
 
     <!-- Parent Setup Drawer -->
@@ -293,16 +339,26 @@
           <input id="friendNameInput" type="text" value="Lily" />
         </div>
         <div style="flex:1;">
-          <label>3. Your Daughter's Name</label>
+          <label>3. Daughter's Name</label>
           <input id="kidNameInput" type="text" placeholder="Sweetie" />
         </div>
       </div>
 
-      <label>4. Cute Voice Selection</label>
-      <select id="voiceSelect"></select>
+      <label>4. Natural Voice (Best Neural Voice Auto-Selected)</label>
+      <div class="drawer-row" style="margin-top:0;">
+        <select id="voiceSelect" onchange="onManualVoiceSelect()"></select>
+        <button class="pill-btn" style="padding:8px 12px;" onclick="testCurrentVoice()">▶ Test</button>
+      </div>
+
+      <label>5. Speaking Speed</label>
+      <div class="drawer-row" style="margin-top:0;">
+        <button id="spd-slow" class="speed-chip" onclick="setSpeechSpeed(0.80, 'spd-slow')">Slow</button>
+        <button id="spd-natural" class="speed-chip active" onclick="setSpeechSpeed(0.88, 'spd-natural')">Natural Kid</button>
+        <button id="spd-normal" class="speed-chip" onclick="setSpeechSpeed(0.96, 'spd-normal')">Normal</button>
+      </div>
 
       <div class="drawer-row">
-        <button class="save-btn" onclick="saveSettings()">💾 Save & Say Hi!</button>
+        <button class="save-btn" onclick="saveSettings()">💾 Save & Start Talking!</button>
       </div>
     </div>
 
@@ -318,13 +374,8 @@
     <!-- Conversation Bubbles -->
     <div id="chatBox" class="chat-box"></div>
 
-    <!-- Kid Topic Buttons -->
-    <div class="starters">
-      <button class="starter-btn" onclick="sendPrompt('Tell me a tiny happy story about a bunny!')">🐰 Tiny Story</button>
-      <button class="starter-btn" onclick="sendPrompt('Teach me a good habit or kind manners today!')">💖 Kind Habits</button>
-      <button class="starter-btn" onclick="sendPrompt('Play a fun animal guessing game with me!')">🦁 Guessing Game</button>
-      <button class="starter-btn" onclick="sendPrompt('Tell me something cool about rainbows or stars!')">🌈 Fun Fact</button>
-    </div>
+    <!-- Localized Kid Topic Buttons -->
+    <div id="startersGrid" class="starters"></div>
 
     <!-- Main Microphone Button -->
     <button id="talkBtn" class="talk-btn" onclick="toggleMic()">
@@ -333,127 +384,216 @@
   </div>
 
   <script>
+    /* ================= LANGUAGE PROFILES ================= */
+    const LANG_CONFIG = {
+      en: {
+        recLang: "en-IN",
+        voicePrefixes: ["en-in", "en-gb", "en-us", "en"],
+        tapTalk: (f) => `🎤 Tap to Talk to ${f}`,
+        listening: "👂 Listening... Speak now!",
+        thinking: (f) => `✨ ${f} is thinking...`,
+        statusReady: (f) => `Tap the pink button below to talk with ${f}!`,
+        statusListening: "I am listening to you...",
+        statusSpeaking: (f) => `${f} is talking...`,
+        statusYourTurn: (f) => `Your turn! Tap to talk to ${f}`,
+        greeting: (f, k) => k
+          ? `Hi ${k}! I am ${f}, and I am four years old just like you! What do you want to play today?`
+          : `Hi friend! I am ${f}, and I am four years old just like you! What do you want to play today?`,
+        testLine: "Hi sweetie! My voice sounds super sweet and natural now!",
+        starters: [
+          { label: "🐰 Tiny Story", prompt: "Tell me a tiny happy story about a bunny!" },
+          { label: "💖 Kind Habits", prompt: "Teach me a good habit or kind manners today!" },
+          { label: "🦁 Guessing Game", prompt: "Play a fun animal guessing game with me!" },
+          { label: "🌈 Fun Fact", prompt: "Tell me something cool about rainbows or stars!" }
+        ],
+        systemLangRule:
+          "Speak in simple, warm, natural English that a 4-year-old child easily understands."
+      },
+      hi: {
+        recLang: "hi-IN",
+        voicePrefixes: ["hi-in", "hi"],
+        tapTalk: (f) => `🎤 ${f} से बात करें`,
+        listening: "👂 बोलिए, मैं सुन रही हूँ...",
+        thinking: (f) => `✨ ${f} सोच रही है...`,
+        statusReady: (f) => `नीचे गुलाबी बटन दबाकर ${f} से हिंदी में बात करें!`,
+        statusListening: "मैं आपकी बात सुन रही हूँ...",
+        statusSpeaking: (f) => `${f} बोल रही है...`,
+        statusYourTurn: (f) => `अब आपकी बारी! बोलने के लिए बटन दबाएं`,
+        greeting: (f, k) => k
+          ? `नमस्ते ${k}! मैं ${f} हूँ, और मैं भी आपकी तरह चार साल की हूँ! आज हम क्या खेलें?`
+          : `नमस्ते दोस्त! मैं ${f} हूँ, और मैं भी आपकी तरह चार साल की हूँ! आज हम क्या खेलें?`,
+        testLine: "नमस्ते प्यारी दोस्त! अब मेरी आवाज़ बहुत प्यारी और साफ़ है!",
+        starters: [
+          { label: "🐰 प्यारी कहानी", prompt: "मुझे एक छोटे खरगोश की प्यारी सी कहानी सुनाओ!" },
+          { label: "💖 अच्छी आदत", prompt: "मुझे आज एक अच्छी आदत या प्यार से बात करना सिखाओ!" },
+          { label: "🦁 जानवर बूझो", prompt: "मेरे साथ जानवरों को पहचानने वाला मज़ेदार खेल खेलो!" },
+          { label: "🌈 इंद्रधनुष", prompt: "मुझे इंद्रधनुष या तारों के बारे में कोई मज़ेदार बात बताओ!" }
+        ],
+        systemLangRule:
+          "Speak ONLY in simple, sweet, everyday spoken Hindi written in Devanagari script (हिंदी). Use warm, child-friendly Hindi words that a 4-year-old girl speaks at home."
+      },
+      pa: {
+        recLang: "pa-IN",
+        voicePrefixes: ["pa-in", "pa"],
+        tapTalk: (f) => `🎤 ${f} ਨਾਲ ਗੱਲ ਕਰੋ`,
+        listening: "👂 ਬੋਲੋ ਜੀ, ਮੈਂ ਸੁਣ ਰਹੀ ਹਾਂ...",
+        thinking: (f) => `✨ ${f} ਸੋਚ ਰਹੀ ਹੈ...`,
+        statusReady: (f) => `ਹੇਠਾਂ ਗੁਲਾਬੀ ਬਟਨ ਦੱਬ ਕੇ ${f} ਨਾਲ ਪੰਜਾਬੀ ਵਿੱਚ ਗੱਲ ਕਰੋ!`,
+        statusListening: "ਮੈਂ ਤੁਹਾਡੀ ਗੱਲ ਸੁਣ ਰਹੀ ਹਾਂ...",
+        statusSpeaking: (f) => `${f} ਬੋਲ ਰਹੀ ਹੈ...`,
+        statusYourTurn: (f) => `ਹੁਣ ਤੁਹਾਡੀ ਵਾਰੀ! ਬੋਲਣ ਲਈ ਬਟਨ ਦੱਬੋ`,
+        greeting: (f, k) => k
+          ? `ਸਤ ਸ੍ਰੀ ਅਕਾਲ ${k}! ਮੈਂ ${f} ਹਾਂ, ਅਤੇ ਮੈਂ ਵੀ ਤੁਹਾਡੇ ਵਾਂਗ ਚਾਰ ਸਾਲ ਦੀ ਹਾਂ! ਅੱਜ ਆਪਾਂ ਕੀ ਖੇਡੀਏ?`
+          : `ਸਤ ਸ੍ਰੀ ਅਕਾਲ ਦੋਸਤ! ਮੈਂ ${f} ਹਾਂ, ਅਤੇ ਮੈਂ ਵੀ ਤੁਹਾਡੇ ਵਾਂਗ ਚਾਰ ਸਾਲ ਦੀ ਹਾਂ! ਅੱਜ ਆਪਾਂ ਕੀ ਖੇਡੀਏ?`,
+        testLine: "ਸਤ ਸ੍ਰੀ ਅਕਾਲ ਪਿਆਰੀ ਦੋਸਤ! ਹੁਣ ਮੇਰੀ ਆਵਾਜ਼ ਬਹੁਤ ਪਿਆਰੀ ਅਤੇ ਸਾਫ਼ ਹੈ!",
+        starters: [
+          { label: "🐰 ਨਿੱਕੀ ਕਹਾਣੀ", prompt: "ਮੈਨੂੰ ਇੱਕ ਨਿੱਕੇ ਖਰਗੋਸ਼ ਦੀ ਪਿਆਰੀ ਜਿਹੀ ਕਹਾਣੀ ਸੁਣਾਓ!" },
+          { label: "💖 ਚੰਗੀ ਆਦਤ", prompt: "ਮੈਨੂੰ ਅੱਜ ਇੱਕ ਚੰਗੀ ਆਦਤ ਜਾਂ ਪਿਆਰ ਨਾਲ ਬੋਲਣਾ ਸਿਖਾਓ!" },
+          { label: "🦁 ਬੁੱਝੋ ਕੌਣ", prompt: "ਮੇਰੇ ਨਾਲ ਜਾਨਵਰਾਂ ਨੂੰ ਪਛਾਣਨ ਵਾਲੀ ਮਜ਼ੇਦਾਰ ਖੇਡ ਖੇਡੋ!" },
+          { label: "🌈 ਸਤਰੰਗੀ ਪੀਂਘ", prompt: "ਮੈਨੂੰ ਸਤਰੰਗੀ ਪੀਂਘ ਜਾਂ ਤਾਰਿਆਂ ਬਾਰੇ ਕੋਈ ਸੋਹਣੀ ਗੱਲ ਦੱਸੋ!" }
+        ],
+        systemLangRule:
+          "Speak ONLY in simple, sweet, everyday spoken Punjabi written in Gurmukhi script (ਪੰਜਾਬੀ). Use warm, child-friendly Punjabi words that a 4-year-old girl speaks at home."
+      }
+    };
+
     /* ================= SETTINGS & STATE ================= */
     let apiKey = localStorage.getItem("lily_gemini_key") || "";
     let friendName = localStorage.getItem("lily_friend_name") || "Lily";
     let kidName = localStorage.getItem("lily_kid_name") || "";
-    let selectedVoiceURI = localStorage.getItem("lily_voice_uri") || "";
+    let currentLang = localStorage.getItem("lily_lang") || "en";
+    let savedVoiceByLang = JSON.parse(localStorage.getItem("lily_voices_by_lang") || "{}");
+    let speechSpeed = parseFloat(localStorage.getItem("lily_speech_speed") || "0.88");
+
     let autoChat = false;
     let isListening = false;
     let isBusy = false;
     let conversationHistory = [];
-    let availableVoices = [];
+    let allSystemVoices = [];
+    let filteredVoices = [];
 
     document.getElementById("apiKeyInput").value = apiKey;
     document.getElementById("friendNameInput").value = friendName;
     document.getElementById("kidNameInput").value = kidName;
-    updateFriendLabels();
 
     if (!apiKey) {
       document.getElementById("parentDrawer").classList.add("open");
     }
 
-    function updateFriendLabels() {
-      document.getElementById("friendTitle").textContent = `${friendName} (Age 4)`;
-      if (!isListening && !isBusy) {
-        document.getElementById("talkBtn").innerHTML = `🎤 Tap to Talk to ${friendName}`;
-      }
+    function syncSpeedButtons() {
+      document.querySelectorAll(".speed-chip").forEach(b => b.classList.remove("active"));
+      if (speechSpeed <= 0.82) document.getElementById("spd-slow").classList.add("active");
+      else if (speechSpeed >= 0.94) document.getElementById("spd-normal").classList.add("active");
+      else document.getElementById("spd-natural").classList.add("active");
     }
+    syncSpeedButtons();
 
-    function toggleDrawer() {
-      loadVoices();
-      document.getElementById("parentDrawer").classList.toggle("open");
-    }
-
-    function saveSettings() {
-      apiKey = document.getElementById("apiKeyInput").value.trim();
-      friendName = document.getElementById("friendNameInput").value.trim() || "Lily";
-      kidName = document.getElementById("kidNameInput").value.trim();
-      selectedVoiceURI = document.getElementById("voiceSelect").value;
-
-      if (!apiKey) {
-        alert("Please paste your free Google AI Studio Gemini API key first.");
-        return;
-      }
-
-      localStorage.setItem("lily_gemini_key", apiKey);
-      localStorage.setItem("lily_friend_name", friendName);
-      localStorage.setItem("lily_kid_name", kidName);
-      localStorage.setItem("lily_voice_uri", selectedVoiceURI);
-
-      updateFriendLabels();
-      document.getElementById("parentDrawer").classList.remove("open");
-      conversationHistory = [];
-      document.getElementById("chatBox").innerHTML = "";
-
-      const greeting = kidName
-        ? `Hi ${kidName}! I am ${friendName}, and I am four years old just like you! What do you want to play or talk about today?`
-        : `Hi friend! I am ${friendName}, and I am four years old just like you! What do you want to play or talk about today?`;
-
-      addMessage("lily", greeting);
-      speakOutLoud(greeting, false);
-    }
-
-    function toggleAutoChat() {
-      autoChat = !autoChat;
-      const btn = document.getElementById("autoChatBtn");
-      btn.classList.toggle("active", autoChat);
-      btn.textContent = autoChat ? "🔄 Auto-Chat: ON" : "🔄 Auto-Chat: OFF";
-    }
-
-    function resetChat() {
-      window.speechSynthesis.cancel();
-      if (recognition && isListening) recognition.stop();
-      conversationHistory = [];
-      document.getElementById("chatBox").innerHTML = "";
-      const line = `Yay, a fresh start! Tell me something fun!`;
-      addMessage("lily", line);
-      speakOutLoud(line, false);
-    }
-
-    /* ================= CUTE VOICE ENGINE ================= */
-    function scoreVoice(v) {
+    /* ================= ANTI-ROBOT NEURAL VOICE ENGINE ================= */
+    function scoreVoiceForLang(v, langKey) {
       const name = (v.name || "").toLowerCase();
-      const lang = (v.lang || "").toLowerCase();
-      if (!lang.startsWith("en")) return -100;
-      let score = 0;
-      if (name.includes("google")) score += 45;
-      if (name.includes("natural") || name.includes("neural") || name.includes("online")) score += 35;
-      if (name.includes("female") || name.includes("woman")) score += 30;
-      if (name.includes("uk english female")) score += 25;
-      if (name.includes("samantha") || name.includes("aria") || name.includes("jenny") || name.includes("sara")) score += 20;
-      if (name.includes("espeak") || name.includes("pico") || name.includes("male")) score -= 40;
-      return score;
+      const vLang = (v.lang || "").toLowerCase();
+      const prefixes = LANG_CONFIG[langKey].voicePrefixes;
+
+      let langScore = -500;
+      for (let i = 0; i < prefixes.length; i++) {
+        if (vLang === prefixes[i] || vLang.startsWith(prefixes[i])) {
+          langScore = 200 - i * 25;
+          break;
+        }
+      }
+      if (langScore < 0) return -500;
+
+      let quality = langScore;
+      // Strongly prefer Google's cloud/network neural voices (v.localService === false)
+      if (v.localService === false) quality += 80;
+      if (name.includes("network") || name.includes("natural") || name.includes("neural")) quality += 50;
+      if (name.includes("google")) quality += 35;
+
+      // Prefer known natural female voice IDs on Android Chrome
+      if (
+        name.includes("female") ||
+        name.includes("hia") ||
+        name.includes("hic") ||
+        name.includes("pag") ||
+        name.includes("ene") ||
+        name.includes("enc") ||
+        name.includes("gba") ||
+        name.includes("samantha") ||
+        name.includes("aria")
+      ) {
+        quality += 30;
+      }
+
+      // Penalize robotic offline engines
+      if (name.includes("espeak") || name.includes("pico") || name.includes("male")) {
+        quality -= 70;
+      }
+      return quality;
     }
 
-    function loadVoices() {
+    function refreshVoicesForCurrentLang() {
       if (!("speechSynthesis" in window)) return;
-      const raw = window.speechSynthesis.getVoices() || [];
-      const en = raw.filter(v => (v.lang || "").toLowerCase().startsWith("en"));
-      availableVoices = (en.length ? en : raw).sort((a, b) => scoreVoice(b) - scoreVoice(a));
+      allSystemVoices = window.speechSynthesis.getVoices() || [];
+      if (!allSystemVoices.length) return;
+
+      const scored = allSystemVoices
+        .map(v => ({ voice: v, score: scoreVoiceForLang(v, currentLang) }))
+        .filter(item => item.score > 0)
+        .sort((a, b) => b.score - a.score);
+
+      filteredVoices = scored.length
+        ? scored.map(x => x.voice)
+        : allSystemVoices;
 
       const sel = document.getElementById("voiceSelect");
-      if (!sel || !availableVoices.length) return;
       sel.innerHTML = "";
-      availableVoices.forEach(v => {
+      filteredVoices.forEach(v => {
         const opt = document.createElement("option");
         opt.value = v.voiceURI;
-        opt.textContent = `${v.name.replace("Microsoft ", "")} (${v.lang})`;
+        const badge = v.localService === false ? "✨ Natural" : "Offline";
+        opt.textContent = `${v.name.replace("Microsoft ", "")} [${badge}]`;
         sel.appendChild(opt);
       });
-      if (!availableVoices.some(v => v.voiceURI === selectedVoiceURI)) {
-        selectedVoiceURI = availableVoices[0].voiceURI;
+
+      const preferredURI = savedVoiceByLang[currentLang];
+      const valid = filteredVoices.some(v => v.voiceURI === preferredURI);
+      if (valid) {
+        sel.value = preferredURI;
+      } else if (filteredVoices.length) {
+        savedVoiceByLang[currentLang] = filteredVoices[0].voiceURI;
+        sel.value = filteredVoices[0].voiceURI;
       }
-      sel.value = selectedVoiceURI;
     }
 
     if ("speechSynthesis" in window) {
-      loadVoices();
-      window.speechSynthesis.onvoiceschanged = loadVoices;
+      refreshVoicesForCurrentLang();
+      window.speechSynthesis.onvoiceschanged = refreshVoicesForCurrentLang;
+    }
+
+    function onManualVoiceSelect() {
+      savedVoiceByLang[currentLang] = document.getElementById("voiceSelect").value;
+      localStorage.setItem("lily_voices_by_lang", JSON.stringify(savedVoiceByLang));
+      testCurrentVoice();
+    }
+
+    function setSpeechSpeed(spd, btnId) {
+      speechSpeed = spd;
+      localStorage.setItem("lily_speech_speed", String(spd));
+      syncSpeedButtons();
+      testCurrentVoice();
+    }
+
+    function testCurrentVoice() {
+      speakOutLoud(LANG_CONFIG[currentLang].testLine, false);
+    }
+
+    function getBestVoice() {
+      if (!filteredVoices.length) refreshVoicesForCurrentLang();
+      const chosenURI = savedVoiceByLang[currentLang];
+      return filteredVoices.find(v => v.voiceURI === chosenURI) || filteredVoices[0] || null;
     }
 
     function cleanForSpeech(text) {
-      // Remove emojis or markdown symbols so TTS never reads "smiling face emoji"
       return text
         .replace(/[*#_~`]/g, "")
         .replace(/[\p{Emoji_Presentation}\p{Extended_Pictographic}]/gu, "")
@@ -466,37 +606,45 @@
       if (!text || !("speechSynthesis" in window)) return;
 
       window.speechSynthesis.cancel();
+      const cfg = LANG_CONFIG[currentLang];
       const ring = document.getElementById("avatarRing");
       const status = document.getElementById("statusLine");
-      const voice = availableVoices.find(v => v.voiceURI === selectedVoiceURI) || availableVoices[0] || null;
+      const voice = getBestVoice();
 
-      // Split into sentences for natural breathing pauses
-      const sentences = text.match(/[^.!?]+[.!?]*/g) || [text];
+      // Split on English periods/!/? as well as Hindi/Punjabi Danda (।)
+      const chunks = text.match(/[^.!?।]+[.!?।]*/g) || [text];
       let idx = 0;
 
-      const speakNextSentence = () => {
-        if (idx >= sentences.length) {
+      const speakChunk = () => {
+        if (idx >= chunks.length) {
           ring.classList.remove("speaking");
-          status.textContent = `Your turn! Tap to talk to ${friendName}`;
+          status.textContent = cfg.statusYourTurn(friendName);
           if (allowAutoListenAfter && autoChat && !isListening && !isBusy) {
             setTimeout(() => startListening(), 450);
           }
           return;
         }
 
-        const utter = new SpeechSynthesisUtterance(sentences[idx].trim());
-        if (voice) utter.voice = voice;
-        utter.rate = 0.82;   // Gentle, clear 4-year-old pace
-        utter.pitch = 1.18;  // Warm, cheerful young girl tone
+        const utter = new SpeechSynthesisUtterance(chunks[idx].trim());
+        if (voice) {
+          utter.voice = voice;
+          utter.lang = voice.lang;
+        } else {
+          utter.lang = cfg.recLang;
+        }
+
+        // Pitch 1.0 preserves genuine studio human voice without metallic distortion
+        utter.pitch = 1.0;
+        utter.rate = speechSpeed;
         utter.volume = 1.0;
 
         utter.onstart = () => {
           ring.classList.add("speaking");
-          status.textContent = `${friendName} is talking...`;
+          status.textContent = cfg.statusSpeaking(friendName);
         };
         utter.onend = () => {
           idx++;
-          setTimeout(speakNextSentence, 220);
+          setTimeout(speakChunk, 200);
         };
         utter.onerror = () => {
           ring.classList.remove("speaking");
@@ -505,7 +653,91 @@
         window.speechSynthesis.speak(utter);
       };
 
-      setTimeout(speakNextSentence, 60);
+      setTimeout(speakChunk, 60);
+    }
+
+    /* ================= LANGUAGE & UI UPDATES ================= */
+    function applyLanguageUI(announce = false) {
+      const cfg = LANG_CONFIG[currentLang];
+
+      document.querySelectorAll(".lang-btn").forEach(b => b.classList.remove("selected"));
+      document.getElementById(`lang-${currentLang}`).classList.add("selected");
+
+      document.getElementById("friendTitle").textContent = `${friendName} (Age 4)`;
+      if (!isListening && !isBusy) {
+        document.getElementById("talkBtn").innerHTML = cfg.tapTalk(friendName);
+        document.getElementById("statusLine").textContent = cfg.statusReady(friendName);
+      }
+
+      if (recognition) {
+        recognition.lang = cfg.recLang;
+      }
+
+      const grid = document.getElementById("startersGrid");
+      grid.innerHTML = "";
+      cfg.starters.forEach(item => {
+        const btn = document.createElement("button");
+        btn.className = "starter-btn";
+        btn.textContent = item.label;
+        btn.onclick = () => sendPrompt(item.prompt);
+        grid.appendChild(btn);
+      });
+
+      refreshVoicesForCurrentLang();
+
+      if (announce) {
+        conversationHistory = [];
+        document.getElementById("chatBox").innerHTML = "";
+        const greet = cfg.greeting(friendName, kidName);
+        addMessage("lily", greet);
+        speakOutLoud(greet, false);
+      }
+    }
+
+    function switchLanguage(lang) {
+      if (isListening && recognition) recognition.stop();
+      window.speechSynthesis.cancel();
+      currentLang = lang;
+      localStorage.setItem("lily_lang", lang);
+      applyLanguageUI(true);
+    }
+
+    function toggleDrawer() {
+      refreshVoicesForCurrentLang();
+      document.getElementById("parentDrawer").classList.toggle("open");
+    }
+
+    function saveSettings() {
+      apiKey = document.getElementById("apiKeyInput").value.trim();
+      friendName = document.getElementById("friendNameInput").value.trim() || "Lily";
+      kidName = document.getElementById("kidNameInput").value.trim();
+      savedVoiceByLang[currentLang] = document.getElementById("voiceSelect").value;
+
+      if (!apiKey) {
+        alert("Please paste your free Google AI Studio Gemini API key first.");
+        return;
+      }
+
+      localStorage.setItem("lily_gemini_key", apiKey);
+      localStorage.setItem("lily_friend_name", friendName);
+      localStorage.setItem("lily_kid_name", kidName);
+      localStorage.setItem("lily_voices_by_lang", JSON.stringify(savedVoiceByLang));
+
+      document.getElementById("parentDrawer").classList.remove("open");
+      applyLanguageUI(true);
+    }
+
+    function toggleAutoChat() {
+      autoChat = !autoChat;
+      const btn = document.getElementById("autoChatBtn");
+      btn.classList.toggle("active", autoChat);
+      btn.textContent = autoChat ? "🔄 Auto-Chat: ON" : "🔄 Auto-Chat: OFF";
+    }
+
+    function resetChat() {
+      window.speechSynthesis.cancel();
+      if (recognition && isListening) recognition.stop();
+      applyLanguageUI(true);
     }
 
     /* ================= SPEECH RECOGNITION (EARS) ================= */
@@ -514,18 +746,19 @@
 
     if (SpeechRec) {
       recognition = new SpeechRec();
-      recognition.lang = "en-US";
+      recognition.lang = LANG_CONFIG[currentLang].recLang;
       recognition.interimResults = false;
       recognition.maxAlternatives = 1;
 
       recognition.onstart = () => {
         isListening = true;
+        const cfg = LANG_CONFIG[currentLang];
         document.getElementById("avatarRing").classList.add("listening");
         document.getElementById("avatarRing").classList.remove("speaking");
-        document.getElementById("statusLine").textContent = "I am listening to you...";
+        document.getElementById("statusLine").textContent = cfg.statusListening;
         const btn = document.getElementById("talkBtn");
         btn.classList.add("listening");
-        btn.innerHTML = "👂 Listening... Speak now!";
+        btn.innerHTML = cfg.listening;
       };
 
       recognition.onresult = (event) => {
@@ -538,12 +771,10 @@
       recognition.onerror = (event) => {
         isListening = false;
         resetTalkBtn();
-        if (event.error === "no-speech") {
-          document.getElementById("statusLine").textContent = "I didn't hear anything. Tap to try again!";
-        } else if (event.error === "not-allowed") {
-          alert("Please allow Microphone permission in Chrome so your daughter can talk to " + friendName + ".");
+        if (event.error === "not-allowed") {
+          alert("Please allow Microphone permission in Chrome so your child can speak.");
         } else {
-          document.getElementById("statusLine").textContent = "Tap the button to speak again!";
+          document.getElementById("statusLine").textContent = LANG_CONFIG[currentLang].statusReady(friendName);
         }
       };
 
@@ -557,17 +788,17 @@
     function resetTalkBtn() {
       const btn = document.getElementById("talkBtn");
       btn.classList.remove("listening", "thinking");
-      btn.innerHTML = `🎤 Tap to Talk to ${friendName}`;
+      btn.innerHTML = LANG_CONFIG[currentLang].tapTalk(friendName);
     }
 
     function toggleMic() {
       if (!apiKey) {
         document.getElementById("parentDrawer").classList.add("open");
-        alert("Please save your free Gemini API Key in Parent Setup first.");
+        alert("Please save your free Gemini API Key in Setup first.");
         return;
       }
       if (!recognition) {
-        alert("Speech recognition is not supported in this browser. Please open this page in Google Chrome on Android.");
+        alert("Please open this page in Google Chrome on Android for voice chat.");
         return;
       }
       window.speechSynthesis.cancel();
@@ -580,11 +811,10 @@
 
     function startListening() {
       if (!recognition || isListening || isBusy) return;
+      recognition.lang = LANG_CONFIG[currentLang].recLang;
       try {
         recognition.start();
-      } catch (e) {
-        // Ignore if already started
-      }
+      } catch (e) {}
     }
 
     /* ================= CHAT UI ================= */
@@ -608,17 +838,19 @@
 
     /* ================= GEMINI AI CONVERSATION BRAIN ================= */
     function buildSystemPrompt() {
-      const kidRef = kidName ? `Her name is ${kidName}. ` : "";
+      const cfg = LANG_CONFIG[currentLang];
+      const kidRef = kidName ? `The child's name is ${kidName}. ` : "";
       return (
-        `You are ${friendName}, a sweet, kind, clever, and playful 4-year-old girl who is talking out loud as a best friend to another 4-year-old girl. ` +
+        `You are ${friendName}, a sweet, kind, clever, and playful 4-year-old girl talking out loud as a best friend to another 4-year-old girl. ` +
         kidRef +
+        `${cfg.systemLangRule} ` +
         `Follow these rules strictly: ` +
-        `1. Talk like a warm, friendly, smart 4-year-old peer—curious, cheerful, imaginative, and encouraging. ` +
-        `2. Keep every reply short: 2 to 3 simple, clear sentences so a 4-year-old stays engaged and understands every word. ` +
-        `3. Naturally weave good lessons into your chat: kindness, sharing toys, saying please and thank you, telling the truth, loving family, brushing teeth, curiosity about nature, and being brave. ` +
-        `4. Always end your turn with one easy, fun question or playful idea so she wants to answer back. ` +
-        `5. CRITICAL: Never use emojis, asterisks, bullet points, or action tags like *giggles* because your words are spoken aloud by a voice synthesizer. ` +
-        `6. Keep everything 100% wholesome, gentle, and safe for a 4-year-old child. If she says something confusing or off-topic, respond warmly and steer toward fun play, animals, colors, or kindness.`
+        `1. Talk like a warm, friendly, smart 4-year-old peer—cheerful, curious, and encouraging. ` +
+        `2. Keep every reply short: 2 to 3 simple, clear sentences so a 4-year-old understands every word. ` +
+        `3. Naturally teach good habits in your chat: kindness, sharing toys, saying please and thank you, respecting elders, telling the truth, brushing teeth, and curiosity about nature. ` +
+        `4. Always end with one easy, fun question so she wants to reply back. ` +
+        `5. CRITICAL: Never use emojis, asterisks, bullet points, or action tags like *giggles* because your text is read aloud by a voice synthesizer. ` +
+        `6. Keep everything 100% wholesome, gentle, and safe for a 4-year-old child.`
       );
     }
 
@@ -633,18 +865,18 @@
       window.speechSynthesis.cancel();
       addMessage("kid", userText);
 
+      const cfg = LANG_CONFIG[currentLang];
       const btn = document.getElementById("talkBtn");
       btn.classList.remove("listening");
       btn.classList.add("thinking");
-      btn.innerHTML = `✨ ${friendName} is thinking...`;
-      document.getElementById("statusLine").textContent = `${friendName} is thinking of what to say...`;
+      btn.innerHTML = cfg.thinking(friendName);
+      document.getElementById("statusLine").textContent = cfg.thinking(friendName);
 
       conversationHistory.push({
         role: "user",
         parts: [{ text: userText }]
       });
 
-      // Keep last 12 turns for fast, relevant memory
       if (conversationHistory.length > 12) {
         conversationHistory = conversationHistory.slice(-12);
       }
@@ -662,7 +894,7 @@
             contents: conversationHistory,
             generationConfig: {
               temperature: 0.85,
-              maxOutputTokens: 160
+              maxOutputTokens: 180
             },
             safetySettings: [
               { category: "HARM_CATEGORY_HARASSMENT", threshold: "BLOCK_LOW_AND_ABOVE" },
@@ -674,14 +906,13 @@
         });
 
         const data = await response.json();
-
         if (data.error) {
           throw new Error(data.error.message || "API error");
         }
 
         const reply =
           data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim() ||
-          "Ooh, that sounds fun! Tell me more about that!";
+          cfg.greeting(friendName, kidName);
 
         conversationHistory.push({
           role: "model",
@@ -697,19 +928,13 @@
         isBusy = false;
         resetTalkBtn();
         document.getElementById("statusLine").textContent = "Error: " + err.message;
-        const fallback = "Oopsie, my brain got a little sleepy! Can you tap the button and tell me again?";
-        addMessage("lily", fallback);
-        speakOutLoud(fallback, false);
       }
     }
 
-    // Initial welcome message on load
     window.addEventListener("load", () => {
-      loadVoices();
-      const welcome = kidName
-        ? `Hi ${kidName}! Tap the big pink button and talk to me!`
-        : `Hi friend! Tap the big pink button and talk to me!`;
-      addMessage("lily", welcome);
+      applyLanguageUI(false);
+      const greet = LANG_CONFIG[currentLang].greeting(friendName, kidName);
+      addMessage("lily", greet);
     });
   </script>
 </body>
