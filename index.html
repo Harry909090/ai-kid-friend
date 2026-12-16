@@ -10,7 +10,7 @@
       user-select: none;
       -webkit-user-select: none;
       -webkit-tap-highlight-color: transparent;
-      font-family: "Comic Sans MS", "Chalkboard SE", "Noto Sans Devanagari", "Noto Sans Gurmukhi", system-ui, sans-serif;
+      font-family: "Comic Sans MS", "Chalkboard SE", "Nunito", system-ui, sans-serif;
     }
     html, body {
       margin: 0;
@@ -60,7 +60,7 @@
       box-shadow: 0 4px 0 #15803d;
     }
 
-    /* Language Switcher Bar */
+    /* Language Switcher Bar (All Labels in English) */
     .lang-bar {
       display: grid;
       grid-template-columns: 1fr 1fr 1fr;
@@ -68,7 +68,7 @@
       margin-bottom: 10px;
     }
     .lang-btn {
-      background: rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.92);
       border: 3px solid #818cf8;
       color: #3730a3;
       border-radius: 16px;
@@ -151,50 +151,54 @@
       cursor: pointer;
     }
 
-    /* Friend Stage Card */
+    /* Full-Body 3D Girl & Unicorn Avatar Stage */
     .friend-stage {
-      background: rgba(255, 255, 255, 0.94);
+      background: rgba(255, 255, 255, 0.95);
       border: 4px solid #fff;
       border-radius: 28px;
-      padding: 14px;
+      padding: 12px 14px;
       text-align: center;
       box-shadow: 0 10px 25px rgba(190, 24, 93, 0.15);
       margin-bottom: 10px;
     }
-    .avatar-ring {
-      width: 98px;
-      height: 98px;
+    .avatar-frame {
+      width: 210px;
+      height: 154px;
       margin: 0 auto 6px;
-      border-radius: 50%;
+      border-radius: 28px;
       background: linear-gradient(135deg, #fde047, #f472b6, #60a5fa);
-      padding: 5px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      padding: 4px;
+      box-shadow: 0 8px 18px rgba(236, 72, 153, 0.22);
+      transition: transform 0.2s ease;
     }
-    .avatar-ring.listening {
+    .avatar-frame.listening {
       animation: pulseRing 1.1s infinite;
     }
-    .avatar-ring.speaking {
-      animation: talkBounce 0.35s infinite alternate;
+    .avatar-frame.speaking {
+      animation: talkBounce 0.4s infinite alternate;
     }
     @keyframes pulseRing {
       0% { box-shadow: 0 0 0 0 rgba(236, 72, 153, 0.65); }
-      100% { box-shadow: 0 0 0 22px rgba(236, 72, 153, 0); }
+      100% { box-shadow: 0 0 0 18px rgba(236, 72, 153, 0); }
     }
     @keyframes talkBounce {
-      from { transform: scale(1) rotate(-3deg); }
-      to { transform: scale(1.08) rotate(3deg); }
+      from { transform: scale(1) translateY(0); }
+      to { transform: scale(1.03) translateY(-3px); }
     }
-    .avatar-inner {
+    .avatar-scene {
       width: 100%;
       height: 100%;
-      border-radius: 50%;
-      background: #fff1f2;
+      border-radius: 24px;
+      overflow: hidden;
+      background: #fdf2f8;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 56px;
+    }
+    .avatar-scene svg {
+      width: 100%;
+      height: 100%;
+      display: block;
     }
     .friend-name {
       font-size: 20px;
@@ -202,34 +206,34 @@
       color: #831843;
     }
     .friend-status {
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 800;
       color: #7e22ce;
       margin-top: 2px;
     }
 
-    /* Chat Bubbles */
+    /* Chat Bubbles (Always English Text) */
     .chat-box {
       flex: 1;
-      background: rgba(255, 255, 255, 0.82);
+      background: rgba(255, 255, 255, 0.84);
       border: 3px solid #fff;
       border-radius: 24px;
       padding: 12px;
       overflow-y: auto;
-      max-height: 34dvh;
-      min-height: 140px;
+      max-height: 31dvh;
+      min-height: 125px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 9px;
       margin-bottom: 10px;
     }
     .msg {
       max-width: 88%;
-      padding: 10px 14px;
+      padding: 9px 13px;
       border-radius: 20px;
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 800;
-      line-height: 1.4;
+      line-height: 1.38;
     }
     .msg.lily {
       align-self: flex-start;
@@ -256,7 +260,7 @@
       cursor: pointer;
     }
 
-    /* Quick Conversation Starters */
+    /* Quick Conversation Starters (Always English) */
     .starters {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -264,7 +268,7 @@
       margin-bottom: 10px;
     }
     .starter-btn {
-      background: rgba(255,255,255,0.92);
+      background: rgba(255,255,255,0.94);
       border: 3px solid #c084fc;
       border-radius: 18px;
       padding: 8px 6px;
@@ -279,10 +283,10 @@
       box-shadow: 0 1px 0 #c084fc;
     }
 
-    /* Giant Talk Button */
+    /* Giant Talk Button (Always English) */
     .talk-btn {
       width: 100%;
-      padding: 16px 14px;
+      padding: 15px 14px;
       border-radius: 999px;
       border: 4px solid #fff;
       background: linear-gradient(180deg, #ec4899, #db2777);
@@ -319,11 +323,11 @@
       <button class="pill-btn" onclick="resetChat()">🗑️ New Chat</button>
     </div>
 
-    <!-- 3-Language Switcher -->
+    <!-- 3-Language Voice Switcher (Labels Stay in English) -->
     <div class="lang-bar">
       <button id="lang-en" class="lang-btn selected" onclick="switchLanguage('en')">🇬🇧 English</button>
-      <button id="lang-hi" class="lang-btn" onclick="switchLanguage('hi')">🇮🇳 हिंदी</button>
-      <button id="lang-pa" class="lang-btn" onclick="switchLanguage('pa')">🪯 ਪੰਜਾਬੀ</button>
+      <button id="lang-hi" class="lang-btn" onclick="switchLanguage('hi')">🇮🇳 Hindi</button>
+      <button id="lang-pa" class="lang-btn" onclick="switchLanguage('pa')">🪯 Punjabi</button>
     </div>
 
     <!-- Parent Setup Drawer -->
@@ -344,7 +348,7 @@
         </div>
       </div>
 
-      <label>4. Natural Voice (Best Neural Voice Auto-Selected)</label>
+      <label>4. Natural Voice (Auto-Selected for Active Language)</label>
       <div class="drawer-row" style="margin-top:0;">
         <select id="voiceSelect" onchange="onManualVoiceSelect()"></select>
         <button class="pill-btn" style="padding:8px 12px;" onclick="testCurrentVoice()">▶ Test</button>
@@ -362,22 +366,203 @@
       </div>
     </div>
 
-    <!-- Friend Avatar Stage -->
+    <!-- Full-Body 3D Cute Girl & Unicorn Avatar Stage -->
     <div class="friend-stage">
-      <div id="avatarRing" class="avatar-ring">
-        <div class="avatar-inner">👧🏻</div>
+      <div id="avatarFrame" class="avatar-frame">
+        <div class="avatar-scene">
+          <svg viewBox="0 0 280 205" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <!-- Sky & Meadow 3D Gradients -->
+              <linearGradient id="sky3d" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#e0e7ff"/>
+                <stop offset="65%" stop-color="#fce7f3"/>
+                <stop offset="100%" stop-color="#fef9c3"/>
+              </linearGradient>
+              <radialGradient id="meadow3d" cx="50%" cy="20%" r="80%">
+                <stop offset="0%" stop-color="#86efac"/>
+                <stop offset="70%" stop-color="#4ade80"/>
+                <stop offset="100%" stop-color="#22c55e"/>
+              </radialGradient>
+
+              <!-- 3D Girl Skin, Hair & Dress Shading -->
+              <radialGradient id="skin3d" cx="38%" cy="32%" r="65%">
+                <stop offset="0%" stop-color="#ffedd5"/>
+                <stop offset="65%" stop-color="#fed7aa"/>
+                <stop offset="100%" stop-color="#fdba74"/>
+              </radialGradient>
+              <radialGradient id="hair3d" cx="35%" cy="30%" r="70%">
+                <stop offset="0%" stop-color="#78350f"/>
+                <stop offset="60%" stop-color="#451a03"/>
+                <stop offset="100%" stop-color="#290f02"/>
+              </radialGradient>
+              <radialGradient id="dress3d" cx="40%" cy="25%" r="75%">
+                <stop offset="0%" stop-color="#f9a8d4"/>
+                <stop offset="55%" stop-color="#ec4899"/>
+                <stop offset="100%" stop-color="#be185d"/>
+              </radialGradient>
+              <radialGradient id="shoe3d" cx="35%" cy="30%" r="70%">
+                <stop offset="0%" stop-color="#f472b6"/>
+                <stop offset="100%" stop-color="#9d174d"/>
+              </radialGradient>
+
+              <!-- 3D Unicorn Body, Horn & Rainbow Shading -->
+              <radialGradient id="uniBody3d" cx="38%" cy="28%" r="72%">
+                <stop offset="0%" stop-color="#ffffff"/>
+                <stop offset="68%" stop-color="#f3e8ff"/>
+                <stop offset="100%" stop-color="#d8b4fe"/>
+              </radialGradient>
+              <linearGradient id="horn3d" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#fef08a"/>
+                <stop offset="50%" stop-color="#facc15"/>
+                <stop offset="100%" stop-color="#d97706"/>
+              </linearGradient>
+              <linearGradient id="rainbowMane" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#fb7185"/>
+                <stop offset="35%" stop-color="#facc15"/>
+                <stop offset="70%" stop-color="#38bdf8"/>
+                <stop offset="100%" stop-color="#c084fc"/>
+              </linearGradient>
+              <filter id="softShadow" x="-15%" y="-15%" width="130%" height="130%">
+                <feDropShadow dx="0" dy="3" stdDeviation="2.5" flood-color="#701a75" flood-opacity="0.22"/>
+              </filter>
+            </defs>
+
+            <!-- Background Sky & Rolling Meadow -->
+            <rect width="280" height="205" fill="url(#sky3d)"/>
+            <ellipse cx="140" cy="195" rx="165" ry="42" fill="url(#meadow3d)"/>
+
+            <!-- Soft Fluffy Clouds & Sparkles -->
+            <g fill="#ffffff" opacity="0.85">
+              <circle cx="38" cy="30" r="12"/><circle cx="52" cy="27" r="15"/><circle cx="66" cy="31" r="11"/>
+              <circle cx="218" cy="28" r="11"/><circle cx="232" cy="24" r="14"/><circle cx="245" cy="29" r="10"/>
+            </g>
+            <text x="131" y="36" font-size="16">✨</text>
+            <text x="142" y="56" font-size="14">💖</text>
+
+            <!-- Ground Contact Shadows -->
+            <ellipse cx="84" cy="183" rx="30" ry="6" fill="#15803d" opacity="0.28"/>
+            <ellipse cx="192" cy="183" rx="44" ry="7" fill="#15803d" opacity="0.28"/>
+
+            <!-- ==================== 1. CUTE 3D GIRL (FULL BODY) ==================== -->
+            <g filter="url(#softShadow)">
+              <!-- Back Pigtails (3D spheres) -->
+              <circle cx="50" cy="74" r="15" fill="url(#hair3d)"/>
+              <circle cx="118" cy="74" r="15" fill="url(#hair3d)"/>
+              <!-- Hair Bows -->
+              <polygon points="57,61 48,55 48,67" fill="#f43f5e"/>
+              <polygon points="57,61 66,55 66,67" fill="#f43f5e"/>
+              <polygon points="111,61 102,55 102,67" fill="#f43f5e"/>
+              <polygon points="111,61 120,55 120,67" fill="#f43f5e"/>
+
+              <!-- Legs & Socks -->
+              <rect x="71" y="150" width="9" height="26" rx="4.5" fill="url(#skin3d)"/>
+              <rect x="88" y="150" width="9" height="26" rx="4.5" fill="url(#skin3d)"/>
+              <rect x="71" y="166" width="9" height="8" fill="#ffffff"/>
+              <rect x="88" y="166" width="9" height="8" fill="#ffffff"/>
+              <!-- 3D Glossy Shoes -->
+              <ellipse cx="74" cy="178" rx="9" ry="5.5" fill="url(#shoe3d)"/>
+              <ellipse cx="94" cy="178" rx="9" ry="5.5" fill="url(#shoe3d)"/>
+              <ellipse cx="72" cy="176" rx="3" ry="1.5" fill="#fbcfe8" opacity="0.8"/>
+              <ellipse cx="92" cy="176" rx="3" ry="1.5" fill="#fbcfe8" opacity="0.8"/>
+
+              <!-- Cute Arms (Left waving, Right friendly pose) -->
+              <path d="M64 114 Q45 102 42 88" stroke="url(#skin3d)" stroke-width="9" stroke-linecap="round" fill="none"/>
+              <circle cx="42" cy="87" r="5.5" fill="url(#skin3d)"/>
+              <path d="M104 114 Q118 124 126 116" stroke="url(#skin3d)" stroke-width="9" stroke-linecap="round" fill="none"/>
+              <circle cx="127" cy="115" r="5.5" fill="url(#skin3d)"/>
+
+              <!-- 3D Puffy Dress -->
+              <path d="M68 108 L100 108 L112 154 Q84 162 56 154 Z" fill="url(#dress3d)"/>
+              <!-- Dress Collar & Waist Ribbon -->
+              <ellipse cx="84" cy="109" rx="13" ry="5" fill="#fbcfe8"/>
+              <rect x="65" y="123" width="38" height="6" rx="3" fill="#fde047"/>
+              <circle cx="84" cy="139" r="5" fill="#fef08a"/>
+
+              <!-- 3D Head -->
+              <circle cx="84" cy="78" r="29" fill="url(#skin3d)"/>
+              <!-- Cute Hair Bangs -->
+              <path d="M55 74 C56 48 112 48 113 74 C104 62 94 62 84 68 C74 62 64 62 55 74 Z" fill="url(#hair3d)"/>
+
+              <!-- Big 3D Cartoon Eyes with Sparkles -->
+              <ellipse cx="73" cy="80" rx="5.5" ry="6.5" fill="#1e1b4b"/>
+              <ellipse cx="95" cy="80" rx="5.5" ry="6.5" fill="#1e1b4b"/>
+              <circle cx="71.5" cy="77.5" r="2.2" fill="#ffffff"/>
+              <circle cx="93.5" cy="77.5" r="2.2" fill="#ffffff"/>
+              <circle cx="74.5" cy="82" r="1" fill="#ffffff"/>
+              <circle cx="96.5" cy="82" r="1" fill="#ffffff"/>
+
+              <!-- Rosy 3D Cheeks & Happy Smile -->
+              <ellipse cx="64" cy="88" rx="5" ry="3" fill="#fb7185" opacity="0.55"/>
+              <ellipse cx="104" cy="88" rx="5" ry="3" fill="#fb7185" opacity="0.55"/>
+              <path d="M77 91 Q84 99 91 91" stroke="#be123c" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+            </g>
+
+            <!-- ==================== 2. FULL-BODY 3D CARTOON UNICORN ==================== -->
+            <g filter="url(#softShadow)">
+              <!-- Rainbow 3D Flowing Tail -->
+              <path d="M222 124 C244 112 254 134 242 152 C234 164 222 156 226 144" fill="url(#rainbowMane)"/>
+
+              <!-- Back Legs -->
+              <rect x="172" y="144" width="10" height="33" rx="5" fill="#e9d5ff"/>
+              <rect x="208" y="144" width="10" height="33" rx="5" fill="#e9d5ff"/>
+              <rect x="172" y="170" width="10" height="7" rx="3" fill="#f472b6"/>
+              <rect x="208" y="170" width="10" height="7" rx="3" fill="#f472b6"/>
+
+              <!-- Plump 3D Pearl Body -->
+              <ellipse cx="192" cy="132" rx="34" ry="22" fill="url(#uniBody3d)"/>
+              <!-- Cute Star Mark on Hip -->
+              <circle cx="208" cy="130" r="6" fill="#fbcfe8"/>
+              <text x="203" y="134" font-size="10">⭐</text>
+
+              <!-- Front Legs -->
+              <rect x="163" y="146" width="10.5" height="34" rx="5" fill="url(#uniBody3d)"/>
+              <rect x="199" y="146" width="10.5" height="34" rx="5" fill="url(#uniBody3d)"/>
+              <rect x="163" y="172" width="10.5" height="8" rx="3.5" fill="#ec4899"/>
+              <rect x="199" y="172" width="10.5" height="8" rx="3.5" fill="#ec4899"/>
+
+              <!-- Unicorn Neck & 3D Head -->
+              <path d="M162 126 L156 94 L182 98 L184 128 Z" fill="url(#uniBody3d)"/>
+              <!-- Rainbow Mane Curls -->
+              <circle cx="182" cy="84" r="11" fill="#fb7185"/>
+              <circle cx="187" cy="96" r="11" fill="#facc15"/>
+              <circle cx="188" cy="109" r="10" fill="#38bdf8"/>
+
+              <!-- Unicorn Ear & Shiny Golden 3D Horn -->
+              <polygon points="169,72 175,54 181,73" fill="#f3e8ff" stroke="#d8b4fe" stroke-width="1.5"/>
+              <polygon points="154,68 146,36 165,66" fill="url(#horn3d)"/>
+              <line x1="151" y1="58" x2="161" y2="55" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
+              <line x1="149" y1="49" x2="157" y2="47" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
+
+              <!-- 3D Unicorn Head & Cute Snout -->
+              <circle cx="163" cy="86" r="22" fill="url(#uniBody3d)"/>
+              <ellipse cx="147" cy="92" rx="13" ry="10" fill="#fce7f3"/>
+
+              <!-- Glossy Unicorn Eye, Rosy Cheek & Smile -->
+              <ellipse cx="160" cy="82" rx="4.8" ry="6" fill="#1e1b4b"/>
+              <circle cx="158.5" cy="79.5" r="2" fill="#ffffff"/>
+              <path d="M155 77 L152 75" stroke="#1e1b4b" stroke-width="1.6" stroke-linecap="round"/>
+              <ellipse cx="166" cy="91" rx="4.5" ry="2.8" fill="#f472b6" opacity="0.6"/>
+              <path d="M141 94 Q147 99 153 94" stroke="#be185d" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+            </g>
+          </svg>
+        </div>
       </div>
       <div id="friendTitle" class="friend-name">Lily (Age 4)</div>
       <div id="statusLine" class="friend-status">Tap the pink button below to talk with me!</div>
     </div>
 
-    <!-- Conversation Bubbles -->
+    <!-- Conversation Bubbles (Always English) -->
     <div id="chatBox" class="chat-box"></div>
 
-    <!-- Localized Kid Topic Buttons -->
-    <div id="startersGrid" class="starters"></div>
+    <!-- Quick Conversation Starters (Always English) -->
+    <div class="starters">
+      <button class="starter-btn" onclick="sendPrompt('Tell me a tiny happy story about a bunny!')">🐰 Tiny Story</button>
+      <button class="starter-btn" onclick="sendPrompt('Teach me a good habit or kind manners today!')">💖 Kind Habits</button>
+      <button class="starter-btn" onclick="sendPrompt('Play a fun animal guessing game with me!')">🦁 Guessing Game</button>
+      <button class="starter-btn" onclick="sendPrompt('Tell me something cool about rainbows or stars!')">🌈 Fun Fact</button>
+    </div>
 
-    <!-- Main Microphone Button -->
+    <!-- Main Microphone Button (Always English) -->
     <button id="talkBtn" class="talk-btn" onclick="toggleMic()">
       🎤 Tap to Talk to Lily
     </button>
@@ -391,76 +576,49 @@
       "gemini-2.5-flash-lite"
     ];
 
-    /* ================= LANGUAGE PROFILES ================= */
+    /* ================= LANGUAGE PROFILES (VOICE & MIC ONLY; UI STAYS ENGLISH) ================= */
     const LANG_CONFIG = {
       en: {
+        label: "English",
         recLang: "en-IN",
         voicePrefixes: ["en-in", "en-gb", "en-us", "en"],
-        tapTalk: (f) => `🎤 Tap to Talk to ${f}`,
-        listening: "👂 Listening... Speak now!",
-        thinking: (f) => `✨ ${f} is thinking...`,
-        statusReady: (f) => `Tap the pink button below to talk with ${f}!`,
-        statusListening: "I am listening to you...",
-        statusSpeaking: (f) => `${f} is talking...`,
-        statusYourTurn: (f) => `Your turn! Tap to talk to ${f}`,
-        greeting: (f, k) => k
+        greetingEnglish: (f, k) => k
+          ? `Hi ${k}! I am ${f}, and I am four years old just like you! What do you want to play today?`
+          : `Hi friend! I am ${f}, and I am four years old just like you! What do you want to play today?`,
+        greetingSpoken: (f, k) => k
           ? `Hi ${k}! I am ${f}, and I am four years old just like you! What do you want to play today?`
           : `Hi friend! I am ${f}, and I am four years old just like you! What do you want to play today?`,
         testLine: "Hi sweetie! My voice sounds super sweet and natural now!",
-        starters: [
-          { label: "🐰 Tiny Story", prompt: "Tell me a tiny happy story about a bunny!" },
-          { label: "💖 Kind Habits", prompt: "Teach me a good habit or kind manners today!" },
-          { label: "🦁 Guessing Game", prompt: "Play a fun animal guessing game with me!" },
-          { label: "🌈 Fun Fact", prompt: "Tell me something cool about rainbows or stars!" }
-        ],
         systemLangRule:
           "Speak in simple, warm, natural English that a 4-year-old child easily understands."
       },
       hi: {
+        label: "Hindi",
         recLang: "hi-IN",
         voicePrefixes: ["hi-in", "hi"],
-        tapTalk: (f) => `🎤 ${f} से बात करें`,
-        listening: "👂 बोलिए, मैं सुन रही हूँ...",
-        thinking: (f) => `✨ ${f} सोच रही है...`,
-        statusReady: (f) => `नीचे गुलाबी बटन दबाकर ${f} से हिंदी में बात करें!`,
-        statusListening: "मैं आपकी बात सुन रही हूँ...",
-        statusSpeaking: (f) => `${f} बोल रही है...`,
-        statusYourTurn: (f) => `अब आपकी बारी! बोलने के लिए बटन दबाएं`,
-        greeting: (f, k) => k
+        greetingEnglish: (f, k) => k
+          ? `Hi ${k}! I am ${f}, and I am four years old just like you! Let's talk in Hindi! What do you want to play today?`
+          : `Hi friend! I am ${f}, and I am four years old just like you! Let's talk in Hindi! What do you want to play today?`,
+        greetingSpoken: (f, k) => k
           ? `नमस्ते ${k}! मैं ${f} हूँ, और मैं भी आपकी तरह चार साल की हूँ! आज हम क्या खेलें?`
           : `नमस्ते दोस्त! मैं ${f} हूँ, और मैं भी आपकी तरह चार साल की हूँ! आज हम क्या खेलें?`,
         testLine: "नमस्ते प्यारी दोस्त! अब मेरी आवाज़ बहुत प्यारी और साफ़ है!",
-        starters: [
-          { label: "🐰 प्यारी कहानी", prompt: "मुझे एक छोटे खरगोश की प्यारी सी कहानी सुनाओ!" },
-          { label: "💖 अच्छी आदत", prompt: "मुझे आज एक अच्छी आदत या प्यार से बात करना सिखाओ!" },
-          { label: "🦁 जानवर बूझो", prompt: "मेरे साथ जानवरों को पहचानने वाला मज़ेदार खेल खेलो!" },
-          { label: "🌈 इंद्रधनुष", prompt: "मुझे इंद्रधनुष या तारों के बारे में कोई मज़ेदार बात बताओ!" }
-        ],
         systemLangRule:
-          "Speak ONLY in simple, sweet, everyday spoken Hindi written in Devanagari script (हिंदी). Use warm, child-friendly Hindi words that a 4-year-old girl speaks at home."
+          "Speak in simple, sweet, everyday spoken Hindi (Devanagari script) for the SPOKEN line, and write the exact English translation in the ENGLISH line."
       },
       pa: {
+        label: "Punjabi",
         recLang: "pa-IN",
         voicePrefixes: ["pa-in", "pa"],
-        tapTalk: (f) => `🎤 ${f} ਨਾਲ ਗੱਲ ਕਰੋ`,
-        listening: "👂 ਬੋਲੋ ਜੀ, ਮੈਂ ਸੁਣ ਰਹੀ ਹਾਂ...",
-        thinking: (f) => `✨ ${f} ਸੋਚ ਰਹੀ ਹੈ...`,
-        statusReady: (f) => `ਹੇਠਾਂ ਗੁਲਾਬੀ ਬਟਨ ਦੱਬ ਕੇ ${f} ਨਾਲ ਪੰਜਾਬੀ ਵਿੱਚ ਗੱਲ ਕਰੋ!`,
-        statusListening: "ਮੈਂ ਤੁਹਾਡੀ ਗੱਲ ਸੁਣ ਰਹੀ ਹਾਂ...",
-        statusSpeaking: (f) => `${f} ਬੋਲ ਰਹੀ ਹੈ...`,
-        statusYourTurn: (f) => `ਹੁਣ ਤੁਹਾਡੀ ਵਾਰੀ! ਬੋਲਣ ਲਈ ਬਟਨ ਦੱਬੋ`,
-        greeting: (f, k) => k
+        greetingEnglish: (f, k) => k
+          ? `Hi ${k}! I am ${f}, and I am four years old just like you! Let's talk in Punjabi! What do you want to play today?`
+          : `Hi friend! I am ${f}, and I am four years old just like you! Let's talk in Punjabi! What do you want to play today?`,
+        greetingSpoken: (f, k) => k
           ? `ਸਤ ਸ੍ਰੀ ਅਕਾਲ ${k}! ਮੈਂ ${f} ਹਾਂ, ਅਤੇ ਮੈਂ ਵੀ ਤੁਹਾਡੇ ਵਾਂਗ ਚਾਰ ਸਾਲ ਦੀ ਹਾਂ! ਅੱਜ ਆਪਾਂ ਕੀ ਖੇਡੀਏ?`
           : `ਸਤ ਸ੍ਰੀ ਅਕਾਲ ਦੋਸਤ! ਮੈਂ ${f} ਹਾਂ, ਅਤੇ ਮੈਂ ਵੀ ਤੁਹਾਡੇ ਵਾਂਗ ਚਾਰ ਸਾਲ ਦੀ ਹਾਂ! ਅੱਜ ਆਪਾਂ ਕੀ ਖੇਡੀਏ?`,
         testLine: "ਸਤ ਸ੍ਰੀ ਅਕਾਲ ਪਿਆਰੀ ਦੋਸਤ! ਹੁਣ ਮੇਰੀ ਆਵਾਜ਼ ਬਹੁਤ ਪਿਆਰੀ ਅਤੇ ਸਾਫ਼ ਹੈ!",
-        starters: [
-          { label: "🐰 ਨਿੱਕੀ ਕਹਾਣੀ", prompt: "ਮੈਨੂੰ ਇੱਕ ਨਿੱਕੇ ਖਰਗੋਸ਼ ਦੀ ਪਿਆਰੀ ਜਿਹੀ ਕਹਾਣੀ ਸੁਣਾਓ!" },
-          { label: "💖 ਚੰਗੀ ਆਦਤ", prompt: "ਮੈਨੂੰ ਅੱਜ ਇੱਕ ਚੰਗੀ ਆਦਤ ਜਾਂ ਪਿਆਰ ਨਾਲ ਬੋਲਣਾ ਸਿਖਾਓ!" },
-          { label: "🦁 ਬੁੱਝੋ ਕੌਣ", prompt: "ਮੇਰੇ ਨਾਲ ਜਾਨਵਰਾਂ ਨੂੰ ਪਛਾਣਨ ਵਾਲੀ ਮਜ਼ੇਦਾਰ ਖੇਡ ਖੇਡੋ!" },
-          { label: "🌈 ਸਤਰੰਗੀ ਪੀਂਘ", prompt: "ਮੈਨੂੰ ਸਤਰੰਗੀ ਪੀਂਘ ਜਾਂ ਤਾਰਿਆਂ ਬਾਰੇ ਕੋਈ ਸੋਹਣੀ ਗੱਲ ਦੱਸੋ!" }
-        ],
         systemLangRule:
-          "Speak ONLY in simple, sweet, everyday spoken Punjabi written in Gurmukhi script (ਪੰਜਾਬੀ). Use warm, child-friendly Punjabi words that a 4-year-old girl speaks at home."
+          "Speak in simple, sweet, everyday spoken Punjabi (Gurmukhi script) for the SPOKEN line, and write the exact English translation in the ENGLISH line."
       }
     };
 
@@ -545,16 +703,14 @@
         .filter(item => item.score > 0)
         .sort((a, b) => b.score - a.score);
 
-      filteredVoices = scored.length
-        ? scored.map(x => x.voice)
-        : allSystemVoices;
+      filteredVoices = scored.length ? scored.map(x => x.voice) : allSystemVoices;
 
       const sel = document.getElementById("voiceSelect");
       sel.innerHTML = "";
       filteredVoices.forEach(v => {
         const opt = document.createElement("option");
         opt.value = v.voiceURI;
-        const badge = v.localService === false ? "✨ Natural" : "Offline";
+        const badge = v.localService === false ? "Natural" : "Offline";
         opt.textContent = `${v.name.replace("Microsoft ", "")} [${badge}]`;
         sel.appendChild(opt);
       });
@@ -611,7 +767,7 @@
 
       window.speechSynthesis.cancel();
       const cfg = LANG_CONFIG[currentLang];
-      const ring = document.getElementById("avatarRing");
+      const frame = document.getElementById("avatarFrame");
       const status = document.getElementById("statusLine");
       const voice = getBestVoice();
 
@@ -620,8 +776,8 @@
 
       const speakChunk = () => {
         if (idx >= chunks.length) {
-          ring.classList.remove("speaking");
-          status.textContent = cfg.statusYourTurn(friendName);
+          frame.classList.remove("speaking");
+          status.textContent = `Your turn! Tap to talk to ${friendName} (${cfg.label})`;
           if (allowAutoListenAfter && autoChat && !isListening && !isBusy) {
             setTimeout(() => startListening(), 450);
           }
@@ -641,15 +797,15 @@
         utter.volume = 1.0;
 
         utter.onstart = () => {
-          ring.classList.add("speaking");
-          status.textContent = cfg.statusSpeaking(friendName);
+          frame.classList.add("speaking");
+          status.textContent = `${friendName} is talking in ${cfg.label}...`;
         };
         utter.onend = () => {
           idx++;
           setTimeout(speakChunk, 200);
         };
         utter.onerror = () => {
-          ring.classList.remove("speaking");
+          frame.classList.remove("speaking");
         };
 
         window.speechSynthesis.speak(utter);
@@ -658,7 +814,7 @@
       setTimeout(speakChunk, 60);
     }
 
-    /* ================= LANGUAGE & UI UPDATES ================= */
+    /* ================= UI UPDATES (ALWAYS IN ENGLISH) ================= */
     function applyLanguageUI(announce = false) {
       const cfg = LANG_CONFIG[currentLang];
 
@@ -667,32 +823,23 @@
 
       document.getElementById("friendTitle").textContent = `${friendName} (Age 4)`;
       if (!isListening && !isBusy) {
-        document.getElementById("talkBtn").innerHTML = cfg.tapTalk(friendName);
-        document.getElementById("statusLine").textContent = cfg.statusReady(friendName);
+        document.getElementById("talkBtn").innerHTML = `🎤 Tap to Talk to ${friendName}`;
+        document.getElementById("statusLine").textContent = `Voice: ${cfg.label} • Tap below to talk!`;
       }
 
       if (recognition) {
         recognition.lang = cfg.recLang;
       }
 
-      const grid = document.getElementById("startersGrid");
-      grid.innerHTML = "";
-      cfg.starters.forEach(item => {
-        const btn = document.createElement("button");
-        btn.className = "starter-btn";
-        btn.textContent = item.label;
-        btn.onclick = () => sendPrompt(item.prompt);
-        grid.appendChild(btn);
-      });
-
       refreshVoicesForCurrentLang();
 
       if (announce) {
         conversationHistory = [];
         document.getElementById("chatBox").innerHTML = "";
-        const greet = cfg.greeting(friendName, kidName);
-        addMessage("lily", greet);
-        speakOutLoud(greet, false);
+        const engText = cfg.greetingEnglish(friendName, kidName);
+        const spokenText = cfg.greetingSpoken(friendName, kidName);
+        addMessage("lily", engText, spokenText);
+        speakOutLoud(spokenText, false);
       }
     }
 
@@ -755,18 +902,22 @@
       recognition.onstart = () => {
         isListening = true;
         const cfg = LANG_CONFIG[currentLang];
-        document.getElementById("avatarRing").classList.add("listening");
-        document.getElementById("avatarRing").classList.remove("speaking");
-        document.getElementById("statusLine").textContent = cfg.statusListening;
+        document.getElementById("avatarFrame").classList.add("listening");
+        document.getElementById("avatarFrame").classList.remove("speaking");
+        document.getElementById("statusLine").textContent = `Listening in ${cfg.label}...`;
         const btn = document.getElementById("talkBtn");
         btn.classList.add("listening");
-        btn.innerHTML = cfg.listening;
+        btn.innerHTML = "👂 Listening... Speak now!";
       };
 
       recognition.onresult = (event) => {
         const heard = event.results[0][0].transcript;
         if (heard && heard.trim()) {
-          sendPrompt(heard.trim());
+          // Display English-only label in bubble if spoken in Hindi/Punjabi so daughter only sees English text
+          const visibleBubbleText = currentLang === "en"
+            ? heard.trim()
+            : `🎤 Voice message (${LANG_CONFIG[currentLang].label})`;
+          sendPrompt(heard.trim(), visibleBubbleText);
         }
       };
 
@@ -776,13 +927,13 @@
         if (event.error === "not-allowed") {
           alert("Please allow Microphone permission in Chrome so your child can speak.");
         } else {
-          document.getElementById("statusLine").textContent = LANG_CONFIG[currentLang].statusReady(friendName);
+          document.getElementById("statusLine").textContent = "Tap the pink button to try again!";
         }
       };
 
       recognition.onend = () => {
         isListening = false;
-        document.getElementById("avatarRing").classList.remove("listening");
+        document.getElementById("avatarFrame").classList.remove("listening");
         if (!isBusy) resetTalkBtn();
       };
     }
@@ -790,7 +941,7 @@
     function resetTalkBtn() {
       const btn = document.getElementById("talkBtn");
       btn.classList.remove("listening", "thinking");
-      btn.innerHTML = LANG_CONFIG[currentLang].tapTalk(friendName);
+      btn.innerHTML = `🎤 Tap to Talk to ${friendName}`;
     }
 
     function toggleMic() {
@@ -819,18 +970,18 @@
       } catch (e) {}
     }
 
-    /* ================= CHAT UI ================= */
-    function addMessage(sender, text) {
+    /* ================= CHAT UI (ALWAYS ENGLISH TEXT) ================= */
+    function addMessage(sender, englishDisplayText, spokenTextForReplay = null) {
       const box = document.getElementById("chatBox");
       const div = document.createElement("div");
       div.className = `msg ${sender}`;
-      div.textContent = text;
+      div.textContent = englishDisplayText;
 
       if (sender === "lily") {
         const replay = document.createElement("button");
         replay.className = "replay-mini";
         replay.textContent = "🔊";
-        replay.onclick = () => speakOutLoud(text, false);
+        replay.onclick = () => speakOutLoud(spokenTextForReplay || englishDisplayText, false);
         div.appendChild(replay);
       }
 
@@ -842,6 +993,12 @@
     function buildSystemPrompt() {
       const cfg = LANG_CONFIG[currentLang];
       const kidRef = kidName ? `The child's name is ${kidName}. ` : "";
+      const formatInstruction = currentLang === "en"
+        ? `Reply in 2 to 3 short, simple English sentences.`
+        : `You MUST reply in this exact 2-line format so the screen shows English while the voice speaks ${cfg.label}:\n` +
+          `ENGLISH: <Your 2 to 3 short, simple sentences in English>\n` +
+          `SPOKEN: <The exact same 2 to 3 short sentences translated into natural ${cfg.label}>`;
+
       return (
         `You are ${friendName}, a sweet, kind, clever, and playful 4-year-old girl talking out loud as a best friend to another 4-year-old girl. ` +
         kidRef +
@@ -852,8 +1009,25 @@
         `3. Naturally teach good habits in your chat: kindness, sharing toys, saying please and thank you, respecting elders, telling the truth, brushing teeth, and curiosity about nature. ` +
         `4. Always end with one easy, fun question so she wants to reply back. ` +
         `5. CRITICAL: Never use emojis, asterisks, bullet points, or action tags like *giggles* because your text is read aloud by a voice synthesizer. ` +
-        `6. Keep everything 100% wholesome, gentle, and safe for a 4-year-old child.`
+        `6. Keep everything 100% wholesome, gentle, and safe for a 4-year-old child. ` +
+        formatInstruction
       );
+    }
+
+    function parseBilingualReply(rawReply) {
+      if (currentLang === "en") {
+        return { english: rawReply, spoken: rawReply };
+      }
+      const engMatch = rawReply.match(/ENGLISH:\s*([\s\S]*?)(?=\n\s*SPOKEN:|$)/i);
+      const spkMatch = rawReply.match(/SPOKEN:\s*([\s\S]*)$/i);
+
+      if (engMatch && spkMatch) {
+        return {
+          english: engMatch[1].trim(),
+          spoken: spkMatch[1].trim()
+        };
+      }
+      return { english: rawReply, spoken: rawReply };
     }
 
     async function callGeminiWithFallback(payload) {
@@ -870,7 +1044,6 @@
           return data;
         }
         lastError = new Error(data.error.message || "API error");
-        // If the error is NOT about model availability (e.g., invalid API key), stop immediately
         const msg = (data.error.message || "").toLowerCase();
         if (!msg.includes("model") && !msg.includes("not found") && !msg.includes("no longer available")) {
           throw lastError;
@@ -879,7 +1052,7 @@
       throw lastError;
     }
 
-    async function sendPrompt(userText) {
+    async function sendPrompt(actualPromptForAI, visibleEnglishBubble = null) {
       if (!apiKey) {
         document.getElementById("parentDrawer").classList.add("open");
         return;
@@ -888,18 +1061,17 @@
 
       isBusy = true;
       window.speechSynthesis.cancel();
-      addMessage("kid", userText);
+      addMessage("kid", visibleEnglishBubble || actualPromptForAI);
 
-      const cfg = LANG_CONFIG[currentLang];
       const btn = document.getElementById("talkBtn");
       btn.classList.remove("listening");
       btn.classList.add("thinking");
-      btn.innerHTML = cfg.thinking(friendName);
-      document.getElementById("statusLine").textContent = cfg.thinking(friendName);
+      btn.innerHTML = `✨ ${friendName} is thinking...`;
+      document.getElementById("statusLine").textContent = `${friendName} is thinking of what to say...`;
 
       conversationHistory.push({
         role: "user",
-        parts: [{ text: userText }]
+        parts: [{ text: actualPromptForAI }]
       });
 
       if (conversationHistory.length > 12) {
@@ -913,7 +1085,7 @@
         contents: conversationHistory,
         generationConfig: {
           temperature: 0.85,
-          maxOutputTokens: 180
+          maxOutputTokens: 240
         },
         safetySettings: [
           { category: "HARM_CATEGORY_HARASSMENT", threshold: "BLOCK_LOW_AND_ABOVE" },
@@ -926,19 +1098,21 @@
       try {
         const data = await callGeminiWithFallback(payload);
 
-        const reply =
+        const rawReply =
           data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim() ||
-          cfg.greeting(friendName, kidName);
+          LANG_CONFIG[currentLang].greetingEnglish(friendName, kidName);
 
         conversationHistory.push({
           role: "model",
-          parts: [{ text: reply }]
+          parts: [{ text: rawReply }]
         });
+
+        const parsed = parseBilingualReply(rawReply);
 
         isBusy = false;
         resetTalkBtn();
-        addMessage("lily", reply);
-        speakOutLoud(reply, true);
+        addMessage("lily", parsed.english, parsed.spoken);
+        speakOutLoud(parsed.spoken, true);
 
       } catch (err) {
         isBusy = false;
@@ -949,8 +1123,8 @@
 
     window.addEventListener("load", () => {
       applyLanguageUI(false);
-      const greet = LANG_CONFIG[currentLang].greeting(friendName, kidName);
-      addMessage("lily", greet);
+      const cfg = LANG_CONFIG[currentLang];
+      addMessage("lily", cfg.greetingEnglish(friendName, kidName), cfg.greetingSpoken(friendName, kidName));
     });
   </script>
 </body>
